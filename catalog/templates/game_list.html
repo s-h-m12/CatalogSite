@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Каталог игр{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">{{ title }}</h1>
+
+    <!-- Форма поиска -->
+    <form method="get" action="{% url 'search' %}" class="mb-4">
+        <div class="input-group" style="max-width: 400px;">
+            <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Поиск игр...">
+            <button type="submit" class="btn btn-primary">Найти</button>
+        </div>
+    </form>
+
+    <!-- Навигация по категориям -->
+    <div class="mb-4">
+        <strong>Категории:</strong>
+        <div class="mt-2">
+            <a href="{% url 'game_list' %}" class="btn btn-outline-secondary btn-sm me-2">Все</a>
+            {% for cat in categories %}
+                <a href="{% url 'category_filter' cat.id %}" class="btn btn-outline-primary btn-sm me-2">{{ cat.category }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Список игр -->
+    <div class="row">
+        {% for game in games %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ game.title }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ game.category.category }}</h6>
+                    {% if game.description %}
+                    <p class="card-text">{{ game.description|truncatewords:20 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info" role="alert">
+                Игры не найдены.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

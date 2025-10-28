@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Профиль пользователя</h4>
+            </div>
+            <div class="card-body">
+                <h5>Добро пожаловать, {{ user.username }}!</h5>
+                
+                {% if user.email %}
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                {% endif %}
+                
+                {% if user.first_name or user.last_name %}
+                    <p><strong>Имя:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+                {% endif %}
+                
+                <hr>
+                
+                <h6>Избранные игры:</h6>
+                {% if user.favorite_games.all %}
+                    <ul class="list-group">
+                        {% for game in user.favorite_games.all %}
+                            <li class="list-group-item">
+                                <strong>{{ game.title }}</strong> - {{ game.category.category }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">У вас пока нет избранных игр.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
